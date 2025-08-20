@@ -1,0 +1,59 @@
+<!-- src/app/components/cadastro-funcionario/cadastro-funcionario.component.html -->
+<div class="container">
+  <h2>Cadastro de Novo Funcionário</h2>
+  <form [formGroup]="formularioCadastro" (ngSubmit)="enviarCadastro()">
+    <!-- Campo Nome Completo -->
+    <mat-form-field appearance="fill">
+      <mat-label>Nome Completo</mat-label>
+      <input matInput formControlName="nomeCompleto" placeholder="Digite o nome completo">
+      <mat-error *ngIf="nomeCompleto?.invalid && (nomeCompleto?.dirty || nomeCompleto?.touched)">
+        <span *ngIf="nomeCompleto?.errors?.['required']">Nome é obrigatório.</span>
+        <span *ngIf="nomeCompleto?.errors?.['minlength']">O nome deve ter no mínimo 10 caracteres.</span>
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Campo Salário -->
+    <mat-form-field appearance="fill">
+      <mat-label>Salário</mat-label>
+      <input matInput type="number" formControlName="salario" placeholder="Ex: 2500.00">
+      <mat-error *ngIf="salario?.invalid && (salario?.dirty || salario?.touched)">
+        <span *ngIf="salario?.errors?.['required']">Salário é obrigatório.</span>
+        <span *ngIf="salario?.errors?.['min']">O salário não pode ser menor que R$ 1.518,00.</span>
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Campo Cargo -->
+    <mat-form-field appearance="fill">
+      <mat-label>Cargo</mat-label>
+      <input matInput formControlName="cargo" placeholder="Digite o cargo">
+       <mat-error *ngIf="formularioCadastro.get('cargo')?.invalid && (formularioCadastro.get('cargo')?.dirty || formularioCadastro.get('cargo')?.touched)">
+        <span>Cargo é obrigatório.</span>
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Campo Número de Dependentes -->
+    <mat-form-field appearance="fill">
+      <mat-label>Número de Dependentes</mat-label>
+      <input matInput type="number" formControlName="numeroDependentes" placeholder="De 0 a 4">
+      <mat-error *ngIf="numeroDependentes?.invalid && (numeroDependentes?.dirty || numeroDependentes?.touched)">
+        <span *ngIf="numeroDependentes?.errors?.['required']">Número de dependentes é obrigatório.</span>
+        <span *ngIf="numeroDependentes?.errors?.['max']">O número máximo de dependentes é 4.</span>
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Campo Opção VT -->
+    <div class="radio-group-container">
+      <label id="vt-radio-group-label">Recebe Vale Transporte?</label>
+      <mat-radio-group aria-labelledby="vt-radio-group-label" formControlName="opcaoVT">
+        <mat-radio-button [value]="true">Sim</mat-radio-button>
+        <mat-radio-button [value]="false">Não</mat-radio-button>
+      </mat-radio-group>
+       <mat-error *ngIf="formularioCadastro.get('opcaoVT')?.invalid && (formularioCadastro.get('opcaoVT')?.dirty || formularioCadastro.get('opcaoVT')?.touched)">
+        <span>A opção de VT é obrigatória.</span>
+      </mat-error>
+    </div>
+
+    <!-- Botão de Envio -->
+    <button mat-raised-button color="primary" type="submit">Cadastrar</button>
+  </form>
+</div>

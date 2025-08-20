@@ -1,0 +1,17 @@
+.menu-lateral {
+  width: 220px;
+  background-color: #e0e0e0;
+  padding: 20px;
+  float: left;
+  height: 100vh;
+}
+
+.menu-lateral ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.menu-lateral li {
+  margin: 15px 0;
+  cursor: pointer;
+}
